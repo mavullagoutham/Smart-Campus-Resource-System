@@ -3,6 +3,8 @@
 A full-stack MERN application (MongoDB, Express, React, Node.js) for booking
 and managing shared campus resources - projectors, labs, seminar halls,
 sports facilities, etc. Built as a Web Technologies / Full Stack lab project.
+It streamlines facility scheduling, asset tracking, and role-based workflows
+for students, faculty, and administrators.
 
 ## Tech Stack
 - **Frontend:** React (Vite), React Router, plain CSS, Axios
