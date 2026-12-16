@@ -1,0 +1,278 @@
+
+.sc-loading-screen {
+  position: relative;
+  min-height: 340px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 36px 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      #e7efff 0,
+      #f5f8ff 42%,
+      #f8faff 100%
+    );
+}
+
+.sc-loader-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 410px);
+  padding: 30px 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(219, 230, 250, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 22px 65px rgba(30, 64, 175, 0.10);
+  animation: sc-card-appear 0.6s ease both;
+}
+
+.sc-loader-glow {
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(45px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sc-loader-glow-one {
+  top: 5%;
+  left: 12%;
+  background: #bfdbfe;
+  animation: sc-glow-drift 5s ease-in-out infinite alternate;
+}
+
+.sc-loader-glow-two {
+  right: 10%;
+  bottom: 0;
+  background: #ddd6fe;
+  animation: sc-glow-drift 6s ease-in-out infinite alternate-reverse;
+}
+
+.sc-loader-visual {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+}
+
+.sc-loader-logo {
+  position: relative;
+  z-index: 2;
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 21px;
+  background: linear-gradient(140deg, #2563eb, #4f46e5);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+  animation: sc-logo-float 2.5s ease-in-out infinite;
+}
+
+.sc-loader-logo svg {
+  width: 39px;
+  height: 39px;
+}
+
+.sc-orbit {
+  position: absolute;
+  border: 1.5px solid rgba(37, 99, 235, 0.22);
+  border-radius: 50%;
+}
+
+.sc-orbit-one {
+  inset: 4px;
+  animation: sc-orbit-spin 7s linear infinite;
+}
+
+.sc-orbit-two {
+  inset: 14px;
+  border-style: dashed;
+  border-color: rgba(99, 102, 241, 0.32);
+  animation: sc-orbit-spin 10s linear infinite reverse;
+}
+
+.sc-loader-dot {
+  position: absolute;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.10);
+}
+
+.sc-dot-one {
+  top: 7px;
+  left: 27px;
+}
+
+.sc-dot-two {
+  right: 4px;
+  top: 47px;
+  background: #8b5cf6;
+}
+
+.sc-dot-three {
+  left: 19px;
+  bottom: 8px;
+  background: #06b6d4;
+}
+
+.sc-loader-eyebrow {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2.6px;
+}
+
+.sc-loader-card h2 {
+  margin: 0;
+  color: #172554;
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  letter-spacing: -0.5px;
+}
+
+.sc-loader-message {
+  margin: 10px 0 22px;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.sc-loader-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e8eefb;
+}
+
+.sc-loader-progress {
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #818cf8, #06b6d4);
+  animation: sc-progress-slide 2s ease-in-out infinite;
+}
+
+.sc-loader-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #475569;
+  font-size: 0.76rem;
+}
+
+.sc-status-indicator {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: sc-status-pulse 2s ease-in-out infinite;
+}
+
+.sc-loader-caption {
+  display: block;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f8;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  letter-spacing: 0.3px;
+}
+
+@keyframes sc-card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sc-logo-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sc-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sc-progress-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(290%);
+  }
+}
+
+@keyframes sc-status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes sc-glow-drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(25px, -15px);
+  }
+}
+
+@media (max-width: 480px) {
+  .sc-loading-screen {
+    min-height: 300px;
+    padding: 22px 12px;
+  }
+
+  .sc-loader-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-loader-card,
+  .sc-loader-logo,
+  .sc-orbit,
+  .sc-loader-progress,
+  .sc-status-indicator,
+  .sc-loader-glow {
+    animation: none !important;
+  }
+
+  .sc-loader-progress {
+    width: 65%;
+    transform: none;
+  }
+}
