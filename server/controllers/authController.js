@@ -2,12 +2,14 @@ const User = require("../models/User");
 const generateToken = require("../utils/generateToken");
 
 // Cookie options reused by login/register/logout so behavior stays consistent.
+
 const cookieOptions = {
-  httpOnly: true, // JS on the page can't read this cookie -> protects against XSS token theft
-  secure: process.env.NODE_ENV === "production", // HTTPS only in production
-  sameSite: "lax",
-  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
 };
+
 
 // @route POST /api/auth/register
 const registerUser = async (req, res, next) => {
